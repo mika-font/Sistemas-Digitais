@@ -1,6 +1,6 @@
 ------------------------------------------------------------------------------------------
 -- Componente: Full Adder
--- Descrição: Somador completo parametrizável
+-- Descrição: Somador de N bits com carry-in e carry-out.
 -- Autor: Mikael Fontoura
 -- Data: 2026-06-16
 ------------------------------------------------------------------------------------------
@@ -22,15 +22,14 @@ entity FullAdder is
 end FullAdder;
 
 architecture Behavioral of FullAdder is
-    signal C : STD_LOGIC_VECTOR(N-1 downto 0);
+    signal C : STD_LOGIC_VECTOR(N downto 0);
 begin
     C(0) <= Cin;
 
     gen_sum: for i in 0 to N-1 generate
         Sum(i) <= A(i) XOR B(i) XOR C(i);
-        if i < N-1 then
-            C(i+1) <= (A(i) AND B(i)) OR (C(i) AND (A(i) XOR B(i)));
-        end if;
+        C(i+1) <= (A(i) AND B(i))
+                  OR (C(i) AND (A(i) XOR B(i)));
     end generate;
 
     Cout <= C(N);
